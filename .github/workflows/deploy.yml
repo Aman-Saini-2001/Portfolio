@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -34,20 +33,23 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: Portfolio_New-main/package-lock.json
 
       - name: Install dependencies
+        working-directory: Portfolio_New-main
         run: npm ci
 
-      - name: Build React Vite project
+      - name: Build project
+        working-directory: Portfolio_New-main
         run: npm run build
 
-      - name: Configure GitHub Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload build files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: Portfolio_New-main/dist
 
       - name: Deploy to GitHub Pages
         id: deployment
